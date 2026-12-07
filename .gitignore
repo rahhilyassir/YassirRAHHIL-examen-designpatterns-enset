@@ -1,6 +1,9 @@
 # --- Workflow (never reaches the remote) ---
 .workflow/
 
+# --- Local report deliverables ---
+deliverables/
+
 # --- Build output ---
 target/
 build/

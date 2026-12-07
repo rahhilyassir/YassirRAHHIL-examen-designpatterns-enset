@@ -1,0 +1,44 @@
+# --- Workflow (never reaches the remote) ---
+.workflow/
+
+# --- Build output ---
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+dependency-reduced-pom.xml
+
+# --- IDEs ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+nbproject/
+*.swp
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Secrets / env ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+
+# --- Maven / Docker local ---
+.mvn/wrapper/maven-wrapper.jar
+.m2/
+docker-compose.override.yml

@@ -12,3 +12,10 @@ RUN --mount=type=cache,target=/root/.m2 mvn -B -ntp -DskipTests package
 
 FROM build AS tests
 CMD ["mvn", "-B", "-ntp", "verify"]
+
+FROM eclipse-temurin:21-jre AS demo
+WORKDIR /app
+RUN groupadd --system logistique && useradd --system --gid logistique logistique
+COPY --from=build /workspace/core/target/logistique-core-1.0.0-SNAPSHOT.jar /app/demo.jar
+USER logistique
+ENTRYPOINT ["java", "-jar", "/app/demo.jar"]

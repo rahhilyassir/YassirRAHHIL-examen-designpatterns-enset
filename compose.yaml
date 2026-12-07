@@ -1,0 +1,10 @@
+services:
+  tests:
+    build:
+      context: .
+      target: tests
+    volumes:
+      - maven-cache:/root/.m2
+
+volumes:
+  maven-cache:

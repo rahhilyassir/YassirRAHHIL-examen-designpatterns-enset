@@ -1,0 +1,15 @@
+.git
+.workflow
+**/target
+target
+**/.idea
+.idea
+**/.vscode
+.vscode
+**/*.iml
+*.log
+.env
+.env.*
+Dockerfile
+compose.yaml
+README.md

@@ -1,12 +1,18 @@
 package ma.enset.logistique.observer;
 
 import ma.enset.logistique.ScenarioReference;
+import ma.enset.logistique.aspect.JournalAppels;
 import ma.enset.logistique.exception.ItineraireInvalideException;
 import ma.enset.logistique.exception.TransitionInterditeException;
 import ma.enset.logistique.model.Colis;
 import ma.enset.logistique.model.Expedition;
 import ma.enset.logistique.model.Troncon;
+import ma.enset.logistique.securite.ContexteSecurite;
+import ma.enset.logistique.securite.Role;
+import ma.enset.logistique.securite.Utilisateur;
 import ma.enset.logistique.tarif.TarifStandard;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -17,6 +23,17 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ObserverTest {
+
+    @BeforeEach
+    void connecterUnAgent() {
+        ContexteSecurite.connecter(new Utilisateur("agent-test", Role.AGENT));
+    }
+
+    @AfterEach
+    void nettoyerLeContexte() {
+        ContexteSecurite.clear();
+        JournalAppels.clear();
+    }
 
     @Test
     void notifieChaqueTransitionReussieAvecLesEtatsPrecedentEtSuivant() {
